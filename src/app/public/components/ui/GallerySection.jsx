@@ -42,16 +42,16 @@ export default function GallerySection() {
   return (
     <section
       id="gallery-section"
-      className="py-24 px-8 bg-linear-to-b "
+      className="py-24 px-8 bg-section-light"
     >
       <div className="max-w-7xl mx-auto">
 
         {/* Section Heading */}
         <div className="text-center mb-16">
-          <h2 className="font-cinzel text-4xl font-bold mb-4">
+          <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
             Experience <span className="text-yellow-300">Gallery</span>
           </h2>
-          <p className="text-gray-400 text-lg">
+          <p className="text-gray-500 text-lg">
             See how we've made celebrations unforgettable
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function GallerySection() {
         <div className="text-center">
           <a
             href="#"
-            className="inline-flex items-center gap-2 text-yellow-300 hover:text-yellow-400 font-semibold text-lg transition-colors"
+            className="inline-flex items-center gap-2 text-yellow-500 hover:text-yellow-600 font-semibold text-lg transition-colors"
           >
             View Full Gallery
             <ArrowRight size={18} />

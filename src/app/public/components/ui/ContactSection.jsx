@@ -8,16 +8,16 @@ export default function ContactSection() {
   return (
     <section
       id="contact-section"
-      className="py-24 px-8"
+      className="py-24 px-8 bg-white"
     >
       <div className="max-w-4xl mx-auto text-center">
-        <div className="bg-[#1A1A1A] rounded-3xl p-12 border border-gray-800">
+        <div className=" bg-card-bg rounded-3xl p-12 border border-gray-800">
 
           {/* WhatsApp Icon */}
           <FaWhatsapp className="text-yellow-300 text-6xl mx-auto mb-6" />
 
-          <h2 className="font-cinzel text-3xl font-bold mb-4">Need Help?</h2>
-          <p className="text-gray-400 text-lg mb-8">
+          <h2 className="font-cinzel text-black text-3xl font-bold mb-4">Need Help?</h2>
+          <p className="text-gray-500 text-lg mb-8">
             Our team replies in under 5 minutes
           </p>
 
@@ -26,7 +26,7 @@ export default function ContactSection() {
             {/* Phone */}
             <a
               href="tel:+919876543210"
-              className="flex items-center gap-3 text-lg hover:text-yellow-300 transition-colors"
+              className="flex items-center gap-3 text-lg text-black hover:text-yellow-300 transition-colors"
             >
               <Phone className="text-yellow-300" size={22} />
               <span>+91 98765 43210</span>
@@ -35,7 +35,7 @@ export default function ContactSection() {
             {/* Email */}
             <a
               href="mailto:hello@dazzlingscreens.com"
-              className="flex items-center gap-3 text-lg hover:text-yellow-300 transition-colors"
+              className="flex items-center gap-3 text-lg text-black hover:text-yellow-300 transition-colors"
             >
               <Mail className="text-yellow-300" size={22} />
               <span>hello@dazzlingscreens.com</span>

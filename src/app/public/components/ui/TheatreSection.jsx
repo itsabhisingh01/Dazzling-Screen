@@ -34,15 +34,15 @@ export default function TheatresPreview() {
   return (
     <section
       id="theatres-preview"
-      className="py-24 px-8 bg-linear-to-b from-black to-black/30"
+      className="py-24 px-8 bg-section-light"
     >
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <div className="text-center mb-16">
-          <h2 className="font-cinzel text-4xl font-bold mb-4">
-            Our <span className="text-yellow-300">Premium Theatres</span>
+          <h2 className="font-cinzel text-gray-600 text-4xl font-bold mb-4">
+            Our <span className="text-black">Premium Theatres</span>
           </h2>
-          <p className="text-gray-400 text-lg">
+          <p className="text-gray-500 text-lg">
             Choose from our collection of luxury screening rooms
           </p>
         </div>
@@ -56,7 +56,7 @@ export default function TheatresPreview() {
 
         {/* Footer CTA */}
         <div className="text-center">
-          <button className="inline-flex items-center gap-2 text-yellow-300 hover:text-yellow-400 font-semibold text-lg transition-colors">
+          <button className="inline-flex items-center gap-2 cursor-pointer text-yellow-400 hover:text-yellow-500 font-semibold text-lg transition-colors">
             Explore All Theatres <ArrowRight size={18} />
           </button>
         </div>

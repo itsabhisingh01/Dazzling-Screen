@@ -6,11 +6,11 @@ const config = {
   ],
   theme: {
     extend: {
-      colors: {
-        "dark-bg": "#0E0E0E",
-        "dark-card": "#1A1A1A",
-        "yellow-accent": "#FFD700",
-      },
+      // colors: {
+      //   "dark-bg": "#0E0E0E",
+      //   "dark-card": "#1A1A1A",
+      //   "yellow-accent": "#FFD700",
+      // },
       fontFamily: {
         cinzel: ["Cinzel", "serif"],
         inter: ["Inter", "sans-serif"],

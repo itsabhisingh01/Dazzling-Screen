@@ -29,20 +29,20 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section id="testimonials-section" className="py-24 px-8 bg-black ">
+    <section id="testimonials-section" className="py-24 px-8 bg-section-light ">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-cinzel text-4xl font-bold mb-4">
+          <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
             What Our <span className="text-yellow-300">Customers Say</span>
           </h2>
 
           <div className="flex items-center justify-center gap-3 mb-4">
             <StarRating count={5} />
-            <span className="text-3xl font-bold text-yellow-300">4.9</span>
+            <span className="text-3xl font-bold text-yellow-400">4.9</span>
           </div>
 
-          <p className="text-gray-400 text-lg">
+          <p className="text-gray-500 text-lg">
             Average rating from 2,000+ Happy Customers
           </p>
         </div>

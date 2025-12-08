@@ -14,8 +14,8 @@ export default function HowItWorksStep({
         <Icon className="text-black" size={36} />
       </div>
 
-      <h3 className="font-cinzel text-xl font-bold mb-3">{title}</h3>
-      <p className="text-gray-400">{description}</p>
+      <h3 className="font-cinzel text-black text-xl font-bold mb-3">{title}</h3>
+      <p className="text-gray-500">{description}</p>
     </div>
   );
 }

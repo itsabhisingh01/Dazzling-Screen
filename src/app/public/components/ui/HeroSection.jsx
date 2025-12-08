@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function HeroSection() {
   return (
-    <section className="relative h-[950px] flex items-center justify-center overflow-hidden">
+    <section className="relative h-[900px] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src="https://storage.googleapis.com/uxpilot-auth.appspot.com/6137374a0f-47b76cd795190e0b8d42.png"
@@ -13,16 +13,9 @@ export default function HeroSection() {
           fill
           className="object-cover opacity-40"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(255,215,0,0.15) 0%, rgba(14,14,14,0.95) 70%)",
-          }}
-        />
       </div>
 
-      <div className="relative z-10 text-center max-w-5xl px-8">
+      <div className="text-center max-w-5xl px-8">
         <h1 className="font-cinzel text-6xl font-bold mb-6 leading-tight opacity-0 animate-fadeUp">
           Celebrate Your Special Moments <br />
           in a <span className=" text-yellow-300">Private Theatre</span>

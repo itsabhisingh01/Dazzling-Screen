@@ -32,14 +32,14 @@ const faqs = [
 
 export default function FaqSection() {
   return (
-    <section id="faq-section" className="py-24 px-8">
+    <section id="faq-section" className="py-24 px-8 bg-white">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="font-cinzel text-4xl font-bold mb-4">
+          <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
             Frequently Asked <span className="text-yellow-300">Questions</span>
           </h2>
-          <p className="text-gray-400 text-lg">Everything you need to know</p>
+          <p className="text-gray-500 text-lg">Everything you need to know</p>
         </div>
 
         {/* FAQ List */}
@@ -49,7 +49,7 @@ export default function FaqSection() {
               key={index}
               className="bg-dark-card rounded-2xl border border-gray-800 overflow-hidden group"
             >
-              <summary className="px-8 py-6 cursor-pointer font-semibold text-lg flex items-center justify-between hover:text-yellow-300 transition-colors">
+              <summary className="px-8 py-6 cursor-pointer font-semibold text-lg flex items-center justify-between text-black hover:text-yellow-400 transition-colors">
                 {item.question}
                 <ChevronDown className="group-open:rotate-180 transition-transform" />
               </summary>

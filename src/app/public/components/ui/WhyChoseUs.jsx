@@ -32,17 +32,17 @@ export default function WhyChoseUs() {
 
   return (
     <section id="value-proposition" 
-    className="relative py-24 px-8 bg-black before:absolute before:top-0 before:left-0 before:right-0 before:h-32 
+    className="py-24 px-8 bg-section-light before:absolute before:top-0 before:left-0 before:right-0 before:h-32 
              before:bg-linear-to-t before:from-black before:to-transparent before:-translate-y-32">
       <div className="max-w-7xl mx-auto">
 
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-cinzel text-4xl font-bold mb-4">
+          <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
             Why Choose a{" "}
-            <span className="text-yellow-300">Private Theatre?</span>
+            <span className="text-gray-600">Private Theatre?</span>
           </h2>
-          <p className="text-gray-400 text-lg">
+          <p className="text-gray-500 text-lg">
             Transform ordinary moments into extraordinary memories
           </p>
         </div>
@@ -52,13 +52,13 @@ export default function WhyChoseUs() {
           {features.map((item, index) => (
             <div
               key={index}
-              className="bg-[#1A1A1A] rounded-2xl p-8 border border-gray-800 
-              hover:border-yellow-300/50 transition-all hover:shadow-xl 
+              className="bg-card-bg rounded-2xl p-8 border border-gray-800 
+              hover:border-yellow-400 transition-all hover:shadow-xl 
               hover:shadow-yellow-300/10 group"
             >
               {/* Icon */}
               <div
-                className="w-16 h-16 bg-yellow-300/10 rounded-full flex 
+                className="w-16 h-16 bg-yellow-300/30 rounded-full flex 
                 items-center justify-center mb-6 group-hover:scale-110 
                 transition-transform"
               >
@@ -66,12 +66,12 @@ export default function WhyChoseUs() {
               </div>
 
               {/* Title */}
-              <h3 className="font-cinzel text-xl font-bold mb-3">
+              <h3 className="font-cinzel text-xl text-black font-bold mb-3">
                 {item.title}
               </h3>
 
               {/* Description */}
-              <p className="text-gray-400">{item.description}</p>
+              <p className="text-gray-500">{item.description}</p>
             </div>
           ))}
         </div>

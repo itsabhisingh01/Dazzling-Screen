@@ -27,14 +27,14 @@ export default function AddOnsSection() {
   ];
 
   return (
-    <section id="addons-section" className="py-24 px-8">
+    <section id="addons-section" className="py-24 px-8 bg-section-light">
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
         <div className="text-center mb-16">
-          <h2 className="font-cinzel text-4xl font-bold mb-4">
+          <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
             Celebration <span className="text-yellow-300">Add-Ons</span>
           </h2>
-          <p className="text-gray-400 text-lg">
+          <p className="text-gray-500 text-lg">
             Customize your experience with premium add-ons
           </p>
         </div>

@@ -9,7 +9,7 @@ export default function TestimonialCard({
   review,
 }) {
   return (
-    <div className="bg-[#1A1A1A] rounded-2xl p-8 border border-gray-800">
+    <div className="bg-card-bg rounded-2xl p-8 border border-gray-600">
       {/* User */}
       <div className="flex items-center gap-4 mb-6">
         <Image
@@ -20,7 +20,7 @@ export default function TestimonialCard({
           className="w-16 h-16 rounded-full object-cover"
         />
         <div>
-          <h4 className="font-bold text-lg">{name}</h4>
+          <h4 className="font-bold text-black text-lg">{name}</h4>
           <div className="mt-1">
             <StarRating count={5} />
           </div>
@@ -28,7 +28,7 @@ export default function TestimonialCard({
       </div>
 
       {/* Review */}
-      <p className="text-gray-300">"{review}"</p>
+      <p className="text-gray-500">"{review}"</p>
     </div>
   );
 }

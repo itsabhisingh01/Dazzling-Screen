@@ -5,8 +5,10 @@ import Image from "next/image";
 
 export default function Header() {
   return (
-    <header className="fixed top-0 w-full bg-dark-bg/90 backdrop-blur-sm border-b border-gray-800/50 z-50">
-      <div className="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+    <header className="fixed top-0 w-full bg-white backdrop-blur-sm border-b border-gray-800/50 z-50">
+        <h1 className=" bg-amber-300 text-black text-center">Don't miss out-book your slots early and enjoy amazing deals! Reach us at 928-928-9696 to grab your discount.</h1>
+
+      <div className="max-w-7xl text-black mx-auto px-8 py-5 flex items-center justify-between">
         
         {/* Logo */}
         <div className="flex items-center gap-3">
@@ -24,7 +26,7 @@ export default function Header() {
             <Link
               key={item}
               href="#"
-              className="text-gray-300 text-md hover:text-yellow-300 transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-yellow-300 after:transition-all hover:after:w-full"
+              className=" text-md text-black hover:text-yellow-300 transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-yellow-300 after:transition-all hover:after:w-full"
             >
               {item}
             </Link>
