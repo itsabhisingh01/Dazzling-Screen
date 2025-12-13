@@ -4,15 +4,25 @@ import Image from "next/image";
 import { Play, Users, Utensils, Gift } from "lucide-react";
 
 export default function TheatreCard({
+  theatreId,            // ✅ REQUIRED
   title,
   description,
   img,
   capacity,
   price,
   slots = [],
+
+  selectedBooking,      // { theatreId, slotIndex } | null
+  onSlotSelect,         // function
 }) {
+  // ✅ Is this card the one that has the selected slot?
+  const isThisCardSelected =
+    selectedBooking &&
+    selectedBooking.theatreId === theatreId;
+
   return (
-    <article className="bg-white rounded-3xl overflow-hidden border border-gray-200 shadow-xl group">
+    <article className="bg-white rounded-3xl overflow-hidden border w-auto border-gray-200 shadow-xl group">
+      
       {/* Image */}
       <div className="relative h-64 overflow-hidden">
         <Image
@@ -22,10 +32,8 @@ export default function TheatreCard({
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
 
-        {/* Watch Video Button */}
         <button
-          className="
-          absolute bottom-6 left-1/2 -translate-x-1/2
+          className="absolute bottom-6 left-1/2 -translate-x-1/2
           flex items-center gap-2
           text-white font-medium
           rounded-full px-5 py-2
@@ -33,8 +41,7 @@ export default function TheatreCard({
           backdrop-blur bg-yellow-400/20
           shadow-lg shadow-yellow-300/40
           hover:bg-yellow-400 hover:text-black
-          transition-all duration-300
-        "
+          transition-all duration-300"
         >
           <Play size={18} />
           Watch Video
@@ -46,8 +53,6 @@ export default function TheatreCard({
         <h3 className="font-cinzel text-2xl font-bold text-gray-900">
           {title}
         </h3>
-
-        <p className="text-gray-600 text-sm mb-4">{description}</p>
 
         {/* Features */}
         <div className="flex items-center gap-6 text-sm mb-5">
@@ -67,34 +72,42 @@ export default function TheatreCard({
           </div>
         </div>
 
-        {/* ----------------------- */}
-        {/*    AVAILABLE SLOTS      */}
-        {/* ----------------------- */}
+        {/* AVAILABLE SLOTS */}
         <p className="text-sm font-semibold text-gray-600 mb-2">
           Available Slots (Today)
         </p>
 
         <div className="flex flex-wrap gap-3 mb-6">
-          {slots.map((slot, index) => (
-            <div
-              key={index}
-              className={`px-3 py-1 rounded-full text-sm border ${
-                slot.special
-                  ? "bg-yellow-200 border-yellow-400 text-yellow-900 font-semibold"
-                  : "bg-gray-100 border-gray-300 text-gray-700"
-              }`}
-            >
-              {slot.time}
-              {slot.special && (
-                <span className="ml-2 text-xs font-bold">
-                  ₹{slot.specialPrice} less
-                </span>
-              )}
-            </div>
-          ))}
+          {slots.map((slot, index) => {
+            const isSelected =
+              isThisCardSelected &&
+              selectedBooking.slotIndex === index;
+
+            return (
+              <div
+                key={index}
+                onClick={() => onSlotSelect(index)}
+                className={`px-3 py-1 rounded-full text-sm border cursor-pointer transition-all
+                  ${
+                    isSelected
+                      ? "bg-yellow-300 border-yellow-400 text-black font-semibold"
+                      : slot.special
+                      ? "bg-yellow-200 border-yellow-400 text-yellow-900 font-semibold"
+                      : "bg-gray-100 border-gray-300 text-gray-700"
+                  }`}
+              >
+                {slot.time}
+                {slot.special && (
+                  <span className="ml-2 text-xs font-bold">
+                    ₹{slot.specialPrice} less
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        {/* Price & Button */}
+        {/* Pricing & Continue */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-200">
           <div>
             <div className="text-2xl font-bold text-gray-900">{price}</div>
@@ -103,7 +116,16 @@ export default function TheatreCard({
             </div>
           </div>
 
-          <button className="px-6 py-3 bg-yellow-300 text-black rounded-full font-bold text-sm hover:shadow-lg hover:shadow-yellow-300/50 transition-all">
+          {/* ✅ Continue button logic ONLY */}
+          <button
+            disabled={!isThisCardSelected}
+            className={`px-6 py-3 rounded-full font-bold text-sm transition-all
+              ${
+                isThisCardSelected
+                  ? "bg-yellow-300 text-black hover:shadow-lg hover:shadow-yellow-300/50"
+                  : "bg-gray-200 text-gray-400 cursor-not-allowed"
+              }`}
+          >
             Continue →
           </button>
         </div>

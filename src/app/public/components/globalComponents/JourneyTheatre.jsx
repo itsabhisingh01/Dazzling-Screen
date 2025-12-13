@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 export default function TheatreList() {
   const [theatres, setTheatres] = useState([]);
+  const [selectedBooking, setSelectedBooking] = useState(null);
 
   useEffect(() => {
     async function loadTheatres() {
@@ -71,6 +72,7 @@ export default function TheatreList() {
           {theatres.map((t) => (
             <TheatreCard
               key={t.id}
+              theatreId={t.id} 
               title={t.title}
               description={t.description}
               img={t.img}
@@ -78,6 +80,15 @@ export default function TheatreList() {
               capacity={t.capacity}
               price={t.price}
               slots={t.slots}
+
+           // 🔑 controlled selection
+              selectedBooking={selectedBooking}
+              onSlotSelect={(slotIndex) =>
+                setSelectedBooking({
+                  theatreId: t.id,
+                  slotIndex,
+                })
+              }
             />
           ))}
         </div>
