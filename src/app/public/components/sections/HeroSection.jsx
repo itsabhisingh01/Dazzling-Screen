@@ -2,10 +2,17 @@
 
 import { ArrowRight, Play } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function HeroSection() {
+  const router = useRouter();
+
+  const handleBook = () => {
+    router.push("/bookingJourney/select-location");
+  };
+
   return (
-    <section className="relative h-[900px] flex items-center justify-center overflow-hidden">
+    <section className="relative h-[900px] py-[120px] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src="https://storage.googleapis.com/uxpilot-auth.appspot.com/6137374a0f-47b76cd795190e0b8d42.png"
@@ -31,7 +38,10 @@ export default function HeroSection() {
         </p>
 
         <div className="flex items-center justify-center gap-6 opacity-0 animate-fadeUp delay-500">
-          <button className="px-10 py-4 bg-yellow-300 text-gray-900 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-yellow-accent/60 cursor-pointer transition-all glow-btn">
+          <button
+            onClick={handleBook}
+            className="px-10 py-4 bg-yellow-300 text-gray-900 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-yellow-accent/60 cursor-pointer transition-all glow-btn"
+          >
             Book Your Private Theatre
             <ArrowRight className="inline-block ml-2" size={20} />
           </button>

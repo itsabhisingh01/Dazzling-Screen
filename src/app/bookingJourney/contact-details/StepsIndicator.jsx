@@ -8,7 +8,7 @@ export default function StepsIndicator({ activeStep }) {
   ];
 
   return (
-    <div className="flex justify-center items-center gap-8">
+    <div className="flex justify-center items-center gap-15">
       {steps.map((item, index) => {
         const isDone = item.step < activeStep;
         const isActive = item.step === activeStep;
@@ -19,7 +19,7 @@ export default function StepsIndicator({ activeStep }) {
             <div className="relative flex items-center justify-center">
               {/* Connector line */}
               {index !== 0 && (
-                <span className="absolute -left-8 w-8 h-[2px] bg-gray-300" />
+                <span className="absolute -left-15 w-15 h-0.5 bg-gray-300" />
               )}
 
               {/* Circle */}

@@ -26,20 +26,21 @@ export default function CalendarModal({ onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
-      <div className="bg-white rounded-2xl w-[380px] shadow-xl p-6 relative">
+    <div 
+    className="fixed inset-0 bg-transparent flex items-center justify-center z-50">
+      <div className="bg-black border-[0.5] opacity-0 animate-fadeUp delay-500 border-yellow-500 rounded-2xl w-[380px] shadow-xl p-5 py-8">
 
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 p-2 bg-black/10 rounded-full"
+          className="absolute cursor-pointer top-1 center p-2 bg-black/10 rounded-full"
         >
           <X size={18} />
         </button>
 
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
-          <button onClick={prevMonth} className="p-2 bg-gray-200 rounded-full">
+          <button onClick={prevMonth} className="p-2 cursor-pointer bg-gray-200 text-black rounded-full">
             <ChevronLeft size={20} />
           </button>
 
@@ -47,13 +48,13 @@ export default function CalendarModal({ onClose }) {
             {monthName} {year}
           </h3>
 
-          <button onClick={nextMonth} className="p-2 bg-gray-200 rounded-full">
+          <button onClick={nextMonth} className="p-2 cursor-pointer bg-gray-200 text-black rounded-full">
             <ChevronRight size={20} />
           </button>
         </div>
 
         {/* Day Labels */}
-        <div className="grid grid-cols-7 text-center text-sm text-gray-600 mb-3">
+        <div className="grid grid-cols-7 text-center text-sm text-yellow-500 mb-3">
           {["S", "M", "T", "W", "T", "F", "S"].map((d) => (
             <div key={d}>{d}</div>
           ))}
@@ -64,7 +65,7 @@ export default function CalendarModal({ onClose }) {
           {days.map((day, idx) => (
             <div
               key={idx}
-              className={`p-2 rounded-lg text-sm ${
+              className={`p-2 rounded-lg text-gray-400 text-sm ${
                 day
                   ? "cursor-pointer hover:bg-yellow-300 hover:text-black transition-all"
                   : ""

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import StarRating from "./TestimonialStars";
+import StarRating from "../globalComponents/TestimonialStars";
 
 export default function TestimonialCard({
   name,

@@ -37,7 +37,7 @@ export default function FaqSection() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            Frequently Asked <span className="text-yellow-300">Questions</span>
+            Frequently Asked <span className="text-gray-600">Questions</span>
           </h2>
           <p className="text-gray-500 text-lg">Everything you need to know</p>
         </div>

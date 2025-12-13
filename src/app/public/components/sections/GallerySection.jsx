@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import GalleryImage from "../GalleryImageCard";
+import GalleryImage from "../globalComponents/GalleryImageCard";
 
 export default function GallerySection() {
   const galleryItems = [
@@ -49,7 +49,7 @@ export default function GallerySection() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            Experience <span className="text-yellow-300">Gallery</span>
+            Experience <span className="text-gray-600">Gallery</span>
           </h2>
           <p className="text-gray-500 text-lg">
             See how we've made celebrations unforgettable

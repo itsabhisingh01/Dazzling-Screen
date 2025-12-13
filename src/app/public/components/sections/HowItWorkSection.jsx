@@ -6,7 +6,7 @@ import {
   WandSparkles,
   Heart,
 } from "lucide-react";
-import HowItWorkSteps from "../HowItWorkSteps";
+import HowItWorkSteps from "../globalComponents/HowItWorkSteps";
 
 export default function HowItWorksSection() {
   const steps = [
@@ -41,7 +41,7 @@ export default function HowItWorksSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            How It <span className="text-yellow-300">Works</span>
+            How It <span className="text-gray-600">Works</span>
           </h2>
           <p className="text-gray-500 text-lg">Your celebration in 4 simple steps</p>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import StarRating from "../TestimonialStars";
-import TestimonialCard from "../TestimonialCard";
+import StarRating from "../globalComponents/TestimonialStars";
+import TestimonialCard from "../globalComponents/TestimonialCard";
 
 export default function TestimonialsSection() {
   const testimonials = [
@@ -34,7 +34,7 @@ export default function TestimonialsSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            What Our <span className="text-yellow-300">Customers Say</span>
+            What Our <span className="text-gray-600">Customers Say</span>
           </h2>
 
           <div className="flex items-center justify-center gap-3 mb-4">

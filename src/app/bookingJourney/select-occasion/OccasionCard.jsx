@@ -15,7 +15,7 @@ export default function OccasionCard({ label, icon, selected, onClick }) {
         <Image src={icon} alt={label} fill className="object-contain" />
       </div>
 
-      <p className="font-medium text-gray-800 text-sm">{label}</p>
+      <p className="font-medium font-inter text-gray-800 text-sm">{label}</p>
     </button>
   );
 }

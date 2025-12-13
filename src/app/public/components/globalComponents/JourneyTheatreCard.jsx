@@ -7,7 +7,6 @@ export default function TheatreCard({
   title,
   description,
   img,
-  rating,
   capacity,
   price,
   slots = [],

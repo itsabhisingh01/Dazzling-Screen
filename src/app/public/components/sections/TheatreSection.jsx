@@ -1,6 +1,6 @@
 "use client";
 
-import TheatreCard from "../TheatreCard";
+import TheatreCard from "../globalComponents/TheatreCard";
 import { ArrowRight } from "lucide-react";
 
 export default function TheatresPreview() {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import StepsIndicator from "../contact-details/StepsIndicator";
 import BookingSummary from "../contact-details/BookingSummary";
 import OccasionCard from "./OccasionCard";
-import JourneyHeader from "../../public/components/JourneyHeader";
+import JourneyHeader from "../../public/components/globalComponents/JourneyHeader";
 
 export default function OccasionPage() {
   const [selectedOccasion, setSelectedOccasion] = useState(null);
@@ -87,7 +87,7 @@ export default function OccasionPage() {
             </label>
             <input
               type="text"
-              className={`w-full mt-2 p-3 rounded-xl border ${
+              className={`w-full text-black mt-2 p-3 rounded-xl border ${
                 errors.birthdayName ? "border-red-500" : "border-gray-300"
               }`}
               placeholder="Enter name"
@@ -111,7 +111,7 @@ export default function OccasionPage() {
               </label>
               <input
                 type="text"
-                className={`w-full mt-2 p-3 rounded-xl border ${
+                className={`w-full text-black mt-2 p-3 rounded-xl border ${
                   errors.partner1 ? "border-red-500" : "border-gray-300"
                 }`}
                 placeholder="Enter partner name"
@@ -131,7 +131,7 @@ export default function OccasionPage() {
               </label>
               <input
                 type="text"
-                className={`w-full mt-2 p-3 rounded-xl border ${
+                className={`w-full mt-2 p-3 rounded-xl text-black border ${
                   errors.partner2 ? "border-red-500" : "border-gray-300"
                 }`}
                 placeholder="Enter partner name"
@@ -170,7 +170,7 @@ export default function OccasionPage() {
             </label>
             <input
               type="text"
-              className={`w-full mt-2 p-3 rounded-xl border ${
+              className={`w-full text-black mt-2 p-3 rounded-xl border ${
                 errors.genericName ? "border-red-500" : "border-gray-300"
               }`}
               placeholder="Enter name"
@@ -206,7 +206,7 @@ export default function OccasionPage() {
     <div className="w-full bg-[#f8f8f8] min-h-screen pb-32">
       <JourneyHeader />
 
-      <div className="max-w-7xl mx-auto px-6 pt-10">
+      <div className="max-w-7xl mx-auto px-6 pt-5">
         <StepsIndicator activeStep={3} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-12">
