@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import StepsIndicator from "../contact-details/StepsIndicator";
-import BookingSummary from "../contact-details/BookingSummary";
+import StepsIndicator from "../../public/components/globalComponents/StepsIndicator";
+import BookingSummary from "../../public/components/globalComponents/BookingSummary";
 import OccasionCard from "./OccasionCard";
 import JourneyHeader from "../../public/components/globalComponents/JourneyHeader";
 
@@ -20,9 +20,9 @@ export default function OccasionPage() {
 
   const booking = {
     theatre: "Theatre 2",
-    date: "Nov 19, 9:30 AM - 12:30 PM",
+    dateSlot: "Nov 19, 9:30 AM - 12:30 PM",
     basePrice: 2349,
-    occasion: selectedOccasion || "Not Selected",
+    occasion: selectedOccasion || "",
   };
 
   const occasions = [

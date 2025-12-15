@@ -8,7 +8,7 @@ export default function StepsIndicator({ activeStep }) {
   ];
 
   return (
-    <div className="flex justify-center items-center gap-15">
+    <div className="flex justify-center pt-5 items-center gap-15">
       {steps.map((item, index) => {
         const isDone = item.step < activeStep;
         const isActive = item.step === activeStep;

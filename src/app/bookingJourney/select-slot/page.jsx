@@ -5,8 +5,8 @@ import JourneyFooter from "../../public/components/globalComponents/JourneyFoote
 export default function SelectSlot({ theatres }) {
 
   return (
-    <>
-    <header> <JourneyHeader/> </header>
+    <div>
+   <JourneyHeader/>
 
     <div className=" min-h-screen bg-section-light mx-auto px-6 py-8">
 
@@ -21,7 +21,7 @@ export default function SelectSlot({ theatres }) {
       <JourneyTheatre/>
     </div>
 
-    <footer> <JourneyFooter/> </footer>
-    </>
+     <JourneyFooter/>
+    </div>
   );
 }
