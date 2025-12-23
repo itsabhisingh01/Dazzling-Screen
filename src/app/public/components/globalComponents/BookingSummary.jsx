@@ -1,6 +1,6 @@
 import { Check, MessageCircleDashed } from "lucide-react";
 
-export default function BookingSummary({ booking, canContinue }) {
+export default function BookingSummary({ booking, canContinue, onContinue }) {
   const {
     theatre,
     dateSlot,
@@ -84,6 +84,7 @@ export default function BookingSummary({ booking, canContinue }) {
       {/* Continue Button */}
       <button
         disabled={!canContinue}
+        onClick={onContinue}
         className={`w-full py-3 mb-5 cursor-pointer duration-300 rounded-xl font-semibold ${
           canContinue
             ? "bg-yellow-300 text-black border-b border-yellow-300 hover:bg-yellow-400 shadow-lg"
@@ -108,9 +109,7 @@ export default function BookingSummary({ booking, canContinue }) {
 function SummaryRow({ label, value, hideDivider }) {
   return (
     <div
-      className={`flex justify-between pb-3 ${
-        hideDivider ? "" : "border-b border-black"
-      }`}
+      className={`flex justify-between pb-3 ${ hideDivider ? "" : "border-b border-black"}`}
     >
       <span className="text-gray-500 text-sm">{label}</span>
       <span className="text-gray-800 text-sm font-medium">{value}</span>

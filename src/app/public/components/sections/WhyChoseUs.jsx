@@ -5,25 +5,25 @@ import { Cake, Heart, Film, Users } from "lucide-react";
 export default function WhyChoseUs() {
   const features = [
     {
-      icon: <Cake size={32} className="text-yellow-300" />,
+      icon: <Cake size={32} />,
       title: "Perfect for Birthdays",
       description:
         "Surprise your loved ones with a unique celebration in a private cinema setting",
     },
     {
-      icon: <Heart size={32} className="text-yellow-300" />,
+      icon: <Heart size={32} />,
       title: "Romantic Anniversaries",
       description:
         "Create unforgettable moments with your partner in an intimate theatre experience",
     },
     {
-      icon: <Film size={32} className="text-yellow-300" />,
+      icon: <Film size={32}/>,
       title: "Premium Movie Experience",
       description:
         "Enjoy blockbusters with state-of-the-art sound and projection systems",
     },
     {
-      icon: <Users size={32} className="text-yellow-300" />,
+      icon: <Users size={32} />,
       title: "Quality Family Time",
       description:
         "Bond with your family in a comfortable, private environment",
@@ -39,8 +39,7 @@ export default function WhyChoseUs() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            Why Choose a{" "}
-            <span className="text-gray-600">Private Theatre?</span>
+              Why Choose A Private Theatre?
           </h2>
           <p className="text-gray-500 text-lg">
             Transform ordinary moments into extraordinary memories
@@ -52,14 +51,14 @@ export default function WhyChoseUs() {
           {features.map((item, index) => (
             <div
               key={index}
-              className="bg-card-bg rounded-2xl p-8 border border-gray-800 
-              hover:border-yellow-400 transition-all hover:shadow-xl 
-              hover:shadow-yellow-300/10 group"
+              className="bg-card-bg rounded-2xl p-8 border border-gray-300 
+             transition-all shadow-md 
+               group"
             >
               {/* Icon */}
               <div
-                className="w-16 h-16 bg-yellow-300/30 rounded-full flex 
-                items-center justify-center mb-6 group-hover:scale-110 
+                className="w-16 h-16 bg-yellow-300 text-black rounded-full flex 
+                items-center justify-center mb-6
                 transition-transform"
               >
                 {item.icon}

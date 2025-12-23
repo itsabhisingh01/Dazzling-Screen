@@ -1,21 +1,29 @@
 "use client";
+
+import { useRouter } from "next/navigation";
 import JourneyHeader from "../../public/components/globalComponents/JourneyHeader";
 import JourneyFooter from "../../public/components/globalComponents/JourneyFooter";
-import { useState } from "react";
-import SelectLocation from "../../public/components/sections/SelectLocation";
-import BookingCalender from "../../public/components/globalComponents/BookingCalendar";
+import SelectCityAndDateScreen from "../../public/components/sections/SelectLocation";
+import { useBooking } from "@/context/BookingContext";
 
 export default function LocationPage() {
-  const [showCalendar, setShowCalendar] = useState(false);
+  const router = useRouter();
+  const { booking } = useBooking();
+
+  // Booking validity
+  const canContinue = Boolean(booking.location && booking.date);
+
+  function handleContinue() {
+    if (!canContinue) return;
+    router.push("/bookingJourney/select-slot");
+  }
 
   return (
     <div>
       <JourneyHeader />
-      <SelectLocation />
 
-      {showCalendar && (
-        <BookingCalender onClose={() => setShowCalendar(false)} />
-      )}
+      <SelectCityAndDateScreen onContinue={handleContinue} />
+
       <JourneyFooter />
     </div>
   );

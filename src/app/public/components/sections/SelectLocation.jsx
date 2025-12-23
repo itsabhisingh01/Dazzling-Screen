@@ -1,146 +1,193 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { MapPin, ArrowRight } from "lucide-react";
 import BookingCalendar from "../globalComponents/BookingCalendar";
+import { useBooking } from "@/context/BookingContext";
 
-export default function SelectCityAndDateScreen() {
-  const [selectedDate, setSelectedDate] = useState(null);
+export default function SelectCityAndDateScreen({ onContinue }) {
+  const { booking, setBooking } = useBooking();
   const [showCalendar, setShowCalendar] = useState(false);
+  const [peopleCount, setPeopleCount] = useState(47);
 
   const cities = [
-    { id: 1, name: "Pitampura, Delhi", selected: true },
-    { id: 2, name: "Noida Sector-144", selected: false },
+    { id: 1, name: "Pitampura, Delhi" },
+    { id: 2, name: "Noida Sector-144" },
   ];
 
   const dates = [
-    { label: "Today", day: "Dec 12", sub: "Thu" },
-    { label: "Tomorrow", day: "Dec 13", sub: "Fri" },
-    { label: "Sat", day: "Dec 14", sub: "Weekend" },
-    { label: "Sun", day: "Dec 15", sub: "Weekend" },
+    { label: "Today", offset: 0, sub: "Thu" },
+    { label: "Tomorrow", offset: 1, sub: "Fri" },
+    { label: "Sat", offset: 2, sub: "Weekend" },
+    { label: "Sun", offset: 3, sub: "Weekend" },
   ];
 
-  // handle date buttons
-   function handleDateCard(dateObj) {
-    setSelectedDate(dateObj);
-    setShowCalendar(false); // hide calendar if open
+  /* ------------------ UI EFFECT ------------------ */
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPeopleCount((p) => (p >= 80 ? 45 : p + 1));
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  /* ------------------ HANDLERS ------------------ */
+  function handleCitySelect(city) {
+    setBooking((prev) => ({ ...prev, location: city }));
   }
 
-  // handle more dates button
-  function handleMoreDates() {
-    setShowCalendar(true); // show calendar
-    setSelectedDate(null); // clear previous selection
+  function handleQuickDateSelect(offset) {
+    const date = new Date();
+    date.setDate(date.getDate() + offset);
+    setBooking((prev) => ({ ...prev, date }));
+    setShowCalendar(false);
   }
 
-  // handle calendar date selection
-  function handleCalendarSelect(dateValue) {
-    setSelectedDate({ label: "Custom", value: dateValue });
-    setShowCalendar(false); // close calendar
+  function handleCalendarSelect(date) {
+    setBooking((prev) => ({ ...prev, date }));
+    setShowCalendar(false);
   }
 
-  // handle calendar close logic
-  const handleCloseCalendar = () => {
-  setShowCalendar(false);
-};
+  const canContinue = booking.location && booking.date;
 
   return (
-    <div 
-    onClose={handleCloseCalendar}
-    className="relative w-full  min-h-screen flex flex-col items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div className="relative w-full min-h-screen flex items-center justify-center bg-black/70 backdrop-blur-sm">
       <Image
         src="/LocationTheatre.png"
         alt="Theatre Background"
         fill
         priority
-        className="object-center brightness-100"
+        className="object-center"
       />
 
-      <section className="relative w-full flex items-center justify-center py-10 bg-black/80 rounded-3xl mx-auto max-w-5xl mt-10">
-        <div className="w-full px-6 text-center">
-          {/* Heading */}
-          <h1 className="text-4xl font-bold text-white mb-2">Select Your City</h1>
-          <p className="text-gray-300 mb-6">
-            Choose your location to find nearby private theatres
-          </p>
+      <section className="relative w-full max-w-5xl bg-black/80 rounded-3xl py-10 px-6 text-center">
+        <h1 className="text-4xl font-bold text-white mb-2">Select Your City</h1>
+        <p className="text-gray-300 mb-8">
+          Choose your location to find nearby private theatres
+        </p>
+        <p className="text-white mb-8">
+          Advance amount will be fully refunded if you cancel the booking before
+          72 hours
+        </p>
 
-          <p className="text-gray-400 text-sm mb-8">
-            Advance amount will be fully refunded if you cancel before 72 hours
-          </p>
+        {/* Location Slider */}
+        {/* Location Slider */}
+<div className="relative w-full max-w-md mx-auto mb-8">
+  <div className="relative h-14 rounded-2xl backdrop-blur-md bg-white/10 overflow-hidden">
 
-          {/* City Buttons */}
-          <div className="flex justify-center w-1/2 bg-blured py-1 rounded-2xl gap-4 mx-auto mb-8 flex-wrap">
-            {cities.map((c) => (
-              <button
-                key={c.id}
-                className={`px-6 py-3 rounded-xl flex items-center gap-2 text-sm font-medium transition-all ${
-                  c.selected
-                    ? "bg-yellow-300 text-black shadow-md"
-                    : "bg-white/10 text-white border border-white/30"
-                }`}
-              >
-                <MapPin size={18} />
-                {c.name}
-              </button>
-            ))}
-          </div>
+    {/* Sliding Indicator */}
+    <div
+      className="absolute top-1 left-1 h-[calc(100%-8px)] w-[calc(50%-8px)]
+             bg-yellow-300 rounded-2xl transition-transform duration-300 ease-out"      style={{
+        transform:
+          booking.location?.id === cities[1].id
+            ? "translateX(calc(100% + 8px))"
+            : "translateX(0%)",
+      }}
+    />
 
-          {/* Dates Row */}
-         <div className="grid grid-cols-5 gap-4 mt-6">
+    {/* Buttons */}
+    <div className="relative z-10 flex h-full">
+      {cities.map((city) => {
+        const isSelected = booking.location?.id === city.id;
 
-            {dates.map((d, i) => (
+        return (
+          <button
+            key={city.id}
+            onClick={() => handleCitySelect(city)}
+            className={`flex-1 flex items-center cursor-pointer justify-center gap-2 text-sm font-semibold px-4 transition-colors
+              ${
+                isSelected
+                  ? "text-black"
+                  : "text-white/80 hover:text-yellow-200"
+              }`}
+          >
+            <MapPin size={16} />
+            {city.name}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+
+        {/* Dates */}
+        <div className="grid grid-cols-5 gap-4 mt-6">
+          {dates.map((d, i) => {
+            const date = new Date();
+            date.setDate(date.getDate() + d.offset);
+            const isSelected =
+              booking.date &&
+              date.toDateString() === booking.date.toDateString();
+
+            return (
               <div
                 key={i}
-                onClick={() => handleDateCard(d)}
-                className={`border border-yellow-300/40 rounded-xl p-7 text-center cursor-pointer transition-all
-                  ${selectedDate?.label === d.label ? "bg-yellow-300 text-black" : "hover:bg-yellow-300/10"}`}
+                onClick={() => handleQuickDateSelect(d.offset)}
+                className={`border border-yellow-300/40 rounded-xl p-7 cursor-pointer transition-all
+                  ${
+                    isSelected
+                      ? "bg-yellow-300 text-black"
+                      : "hover:bg-yellow-300/10 text-white"
+                  }`}
               >
                 <p className="text-xs">{d.label}</p>
-                <p className="text-lg font-bold">{d.day}</p>
+                <p className="text-lg font-bold">
+                  {date.toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                  })}
+                </p>
                 <p className="text-xs">{d.sub}</p>
               </div>
-            ))}
+            );
+          })}
 
+          {/* More Dates */}
+          <button
+            onClick={() => setShowCalendar(true)}
+            className={`border border-yellow-300/40 cursor-pointer rounded-xl p-7 transition-all
+              ${
+                showCalendar
+                  ? "bg-yellow-300 text-black"
+                  : "hover:bg-yellow-300/10 text-white"
+              }`}
+          >
+            <p className="text-xs">More</p>
+            <p className="text-lg font-bold">Choose</p>
+            <p className="text-xs">Date</p>
+          </button>
+        </div>
 
-            {/* More Date Button */}
-            <button
-              onClick={handleMoreDates}
-              className={`border border-yellow-300/40 rounded-xl p-7 text-center cursor-pointer transition-all
-                ${showCalendar || selectedDate?.label === "Custom" ? "bg-yellow-300 text-black" : "hover:bg-yellow-300/10"}
-              `}
-            >
-              <p className="text-xs">More</p>
-              <p className="text-lg font-bold">Choose</p>
-              <p className="text-xs">Date</p>
-            </button>
+        {/* Calendar */}
+        {showCalendar && (
+          <div className="mt-6 flex justify-center">
+            <BookingCalendar
+              onSelect={handleCalendarSelect}
+              onClose={() => setShowCalendar(false)}
+            />
           </div>
+        )}
 
-          {/* Calendar pop up */}
-           {showCalendar && (
-            <div className="mt-6 flex justify-center">
-              <BookingCalendar onSelect={handleCalendarSelect} onClose={handleCloseCalendar} />
-            </div>
-          )}
+        {/* Footer */}
+        <div className="flex justify-between items-center mt-8 text-white">
+          <p className="text-sm">
+            {peopleCount} people are checking availability right now
+          </p>
 
-          {/* Continue Button */}
-          <div className="flex justify-between mt-6 text-white">
-            <p>47 people are checking availability right now</p>
-
-            <button
-              disabled={!selectedDate}
-              className={`
-                px-6 py-2 rounded-full flex items-center gap-2 font-semibold transition-all
-                ${
-                  selectedDate
-                    ? "bg-yellow-400 text-black cursor-pointer hover:bg-yellow-300"
-                    : "bg-transparent text-yellow-400 cursor-not-allowed border border-yellow-400"
-                }
-              `}
-            >
-              Continue
-              <ArrowRight size={18} />
-            </button>
-          </div>
+          <button
+            onClick={onContinue}
+            disabled={!canContinue}
+            className={`px-6 py-2 rounded-full cursor-pointer flex items-center gap-2 font-semibold transition-all
+              ${
+                canContinue
+                  ? "bg-yellow-400 text-black hover:bg-yellow-300"
+                  : "border border-yellow-400 text-yellow-400 cursor-not-allowed"
+              }`}
+          >
+            Continue <ArrowRight size={18} />
+          </button>
         </div>
       </section>
     </div>

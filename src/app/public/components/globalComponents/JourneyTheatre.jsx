@@ -2,10 +2,11 @@
 
 import TheatreCard from "./JourneyTheatreCard";
 import { useEffect, useState } from "react";
+import { useBooking } from "@/context/BookingContext";
 
 export default function TheatreList() {
   const [theatres, setTheatres] = useState([]);
-  const [selectedBooking, setSelectedBooking] = useState(null);
+  const {selectedBooking, setSelectedBooking} = useBooking();
 
   useEffect(() => {
     async function loadTheatres() {
@@ -48,7 +49,7 @@ export default function TheatreList() {
           id: 3,
           title: "Theatre 3",
           description: "Up to 10 people · Food · Decoration (₹700)",
-          img: "/Theater_2.png",
+          img: "/Theater_3.png",
           rating: 4.7,
           capacity: 10,
           price: "₹2,549",
@@ -80,6 +81,8 @@ export default function TheatreList() {
               capacity={t.capacity}
               price={t.price}
               slots={t.slots}
+              availableSlots="Available Slots"
+              buttonType="Continue"
 
            // 🔑 controlled selection
               selectedBooking={selectedBooking}

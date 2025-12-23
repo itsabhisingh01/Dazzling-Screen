@@ -1,6 +1,7 @@
 import ClientTransition from "@/app/ClientTransition";
 import { Geist, Geist_Mono, Cinzel, Inter } from "next/font/google";
 import "./globals.css";
+import { BookingProvider } from "@/context/BookingContext";
 
 
 const geistSans = Geist({
@@ -36,7 +37,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-       <ClientTransition>{children}</ClientTransition>
+       <BookingProvider><ClientTransition>{children}</ClientTransition></BookingProvider>
       </body>
     </html>
   );
