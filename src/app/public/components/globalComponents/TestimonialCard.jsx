@@ -9,7 +9,7 @@ export default function TestimonialCard({
   review,
 }) {
   return (
-    <div className="bg-card-bg rounded-2xl p-8 border border-gray-600">
+    <div className="bg-card-bg rounded-2xl p-8 border shadow-xl border-gray-400">
       {/* User */}
       <div className="flex items-center gap-4 mb-6">
         <Image

@@ -32,7 +32,7 @@ export default function AddOnsSection() {
         {/* Heading */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            Celebration <span className="text-gray-600">Add-Ons</span>
+            Celebration Add-Ons
           </h2>
           <p className="text-gray-500 text-lg">
             Customize your experience with premium add-ons

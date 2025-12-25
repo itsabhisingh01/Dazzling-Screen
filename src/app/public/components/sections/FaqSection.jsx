@@ -37,7 +37,7 @@ export default function FaqSection() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            Frequently Asked <span className="text-gray-600">Questions</span>
+            Frequently Asked Questions
           </h2>
           <p className="text-gray-500 text-lg">Everything you need to know</p>
         </div>
@@ -54,7 +54,7 @@ export default function FaqSection() {
                 <ChevronDown className="group-open:rotate-180 transition-transform" />
               </summary>
 
-              <div className="px-8 pb-6 text-gray-400">{item.answer}</div>
+              <div className="px-8 pb-6 text-gray-600">{item.answer}</div>
             </details>
           ))}
         </div>

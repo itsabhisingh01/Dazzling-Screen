@@ -1,6 +1,13 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import LightGallery from "lightgallery/react";
+import lgZoom from "lightgallery/plugins/zoom";
+import lgThumbnail from "lightgallery/plugins/thumbnail";
+
+import "lightgallery/css/lightgallery.css";
+import "lightgallery/css/lg-zoom.css";
+import "lightgallery/css/lg-thumbnail.css";
+
 import GalleryImage from "../globalComponents/GalleryImageCard";
 
 export default function GallerySection() {
@@ -40,40 +47,63 @@ export default function GallerySection() {
   ];
 
   return (
-    <section
-      id="gallery-section"
-      className="py-24 px-8 bg-section-light"
-    >
+    <section id="gallery-section" className="py-24 px-8 bg-section-light">
       <div className="max-w-7xl mx-auto">
 
-        {/* Section Heading */}
+        {/* Heading stays untouched */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            Experience <span className="text-gray-600">Gallery</span>
+            Experience Gallery
           </h2>
           <p className="text-gray-500 text-lg">
             See how we've made celebrations unforgettable
           </p>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        {/* LightGallery wrapper */}
+        <LightGallery
+          plugins={[lgZoom, lgThumbnail]}
+          mode="lg-slide"
+          speed={600}
+          zoom
+          thumbnail
+          elementClassNames="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+        >
           {galleryItems.map((item, i) => (
             <GalleryImage key={i} src={item.src} alt={item.alt} />
           ))}
-        </div>
+        </LightGallery>
 
-        {/* View Full Gallery */}
-        <div className="text-center">
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 text-yellow-500 hover:text-yellow-600 font-semibold text-lg transition-colors"
-          >
-            View Full Gallery
-            <ArrowRight size={18} />
-          </a>
-        </div>
       </div>
+
+      {/* 🔥 GLOBAL STYLES (NO NEW FILE) */}
+      <style jsx global>{`
+        /* Blur glass background instead of black */
+        .lg-backdrop {
+          background: rgba(0, 0, 0, 0.25) !important;
+          backdrop-filter: blur(24px);
+        }
+
+        .lg-outer {
+          backdrop-filter: blur(24px);
+        }
+
+        /* Smooth cinematic animation */
+        .lg-slide-item {
+          animation: lgZoomIn 0.6s ease forwards;
+        }
+
+        @keyframes lgZoomIn {
+          from {
+            transform: scale(0.92);
+            opacity: 0;
+          }
+          to {
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </section>
   );
 }

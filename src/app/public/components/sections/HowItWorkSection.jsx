@@ -41,7 +41,7 @@ export default function HowItWorksSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            How It <span className="text-gray-600">Works</span>
+            How It Works
           </h2>
           <p className="text-gray-500 text-lg">Your celebration in 4 simple steps</p>
         </div>

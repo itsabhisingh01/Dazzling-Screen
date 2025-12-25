@@ -8,10 +8,11 @@ export default function ContactSection() {
   return (
     <section
       id="contact-section"
-      className="py-24 px-8 bg-white"
+      className="py-24 px-8 bg-linear-to-b from-white via-gray-100 to-gray-200
+"
     >
       <div className="max-w-4xl mx-auto text-center">
-        <div className=" bg-card-bg rounded-3xl p-12 border border-gray-800">
+        <div className=" bg-card-bg rounded-3xl p-12 border border-gray-300 shadow-lg shadow-amber-300">
 
           {/* WhatsApp Icon */}
           <FaWhatsapp className="text-yellow-300 text-6xl mx-auto mb-6" />

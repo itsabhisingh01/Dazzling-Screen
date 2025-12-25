@@ -34,7 +34,7 @@ export default function TestimonialsSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-cinzel text-black text-4xl font-bold mb-4">
-            What Our <span className="text-gray-600">Customers Say</span>
+            What Our Customers Say
           </h2>
 
           <div className="flex items-center justify-center gap-3 mb-4">
